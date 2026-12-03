@@ -1,373 +1,334 @@
-// --- Tailwind CSS Configuration ---
-// Kept here to keep HTML focused on structure & styles
-tailwind.config = {
-    theme: {
-        extend: {
-            colors: {
-                // Culori ajustate pentru a se potrivi imaginii de referință
-                'neo-bg': '#f0f0f0', // Folosit pentru fundalul elementelor albe, poate fi ajustat
-                'neo-black': '#1a1a1a', // Negru pentru borduri și text
-                'neo-blue-main': '#2176ff', // Culoarea de fundal principală din imagine
-                'neo-lightblue': '#7cd6fd', // Albastru deschis pentru accente
-                'neo-green': '#a3ffae',
-                'neo-yellow': '#fdfd96',
-                'neo-pink': '#ff90b3',
-                'neo-blue': '#95b8d1',
-                'neo-orange': '#ffc785', // Portocaliu deschis pentru accente
-            },
-            fontFamily: {
-                mono: ['"Space Mono"', 'monospace'],
-                display: ['"Archivo Black"', 'sans-serif'],
-            },
-            boxShadow: {
-                'neo': '6px 6px 0px 0px #000000',
-                'neo-hover': '2px 2px 0px 0px #000000',
-                'neo-deep': '10px 10px 0px 0px #000000',
-            },
-            cursor: {
-                'crosshair': 'crosshair',
-            }
-        }
-    }
-};
+const header = document.querySelector('.site-header');
+const menuButton = document.querySelector('.menu-toggle');
+const siteNav = document.querySelector('.site-nav');
+const navLinks = document.querySelectorAll('.site-nav a');
+const reduceMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
 
-// --- Globals used by inline HTML handlers (onclick, etc.) ---
-let modal, modalContent, modalTitle, modalDesc, modalImg, modalLink, modalTechList;
+function closeMenu() {
+    if (menuButton) menuButton.setAttribute('aria-expanded', 'false');
+    if (siteNav) siteNav.classList.remove('is-open');
+    document.body.classList.remove('menu-open');
+}
 
-// Modal gallery state
-let modalImages = [];
-let modalImageIndex = 0;
-
-// --- Portfolio / Pagination state ---
-let allProjects = [];
-let currentFilter = 'all';
-let currentPage = 1;
-const pageSize = 6; // number of projects per page
-
-// --- DOM Ready Initialisation ---
-document.addEventListener('DOMContentLoaded', () => {
-    // Initialize Icons
-    if (window.lucide && typeof window.lucide.createIcons === 'function') {
-        window.lucide.createIcons();
-    }
-
-    // Smooth Scroll for Anchor links
-    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-        anchor.addEventListener('click', function (e) {
-            const href = this.getAttribute('href');
-            // Allow links like href="#" to behave normally
-            if (href && href.startsWith('#') && href.length > 1) {
-                e.preventDefault();
-                const target = document.querySelector(href);
-                if (target) {
-                    target.scrollIntoView({
-                        behavior: 'smooth'
-                    });
-                }
-            }
-        });
-    });
-
-    // --- SPLINE IFRAME LOADING HANDLER ---
-    const splineIframe = document.getElementById('main-spline-iframe');
-    const loadingOverlay = document.getElementById('spline-loading-overlay');
-
-    if (splineIframe && loadingOverlay) {
-        splineIframe.addEventListener('load', () => {
-            loadingOverlay.classList.add('hidden-fade');
-            setTimeout(() => {
-                loadingOverlay.style.display = 'none';
-            }, 500);
-        });
-    }
-
-    // --- SCROLL ANIMATION OBSERVER ---
-    const observerOptions = {
-        root: null,
-        rootMargin: '0px',
-        threshold: 0.1 // Trigger when 10% of the element is visible
-    };
-
-    const observer = new IntersectionObserver((entries) => {
-        entries.forEach(entry => {
-            if (entry.isIntersecting) {
-                entry.target.classList.add('active');
-            }
-        });
-    }, observerOptions);
-
-    document.querySelectorAll('.reveal-up, .reveal-left, .reveal-right').forEach((el) => {
-        observer.observe(el);
-    });
-
-    // --- MODAL ELEMENT REFERENCES & LISTENERS ---
-    modal = document.getElementById('project-modal');
-    modalContent = document.getElementById('modal-content');
-    modalTitle = document.getElementById('modal-title');
-    modalDesc = document.getElementById('modal-desc');
-    modalImg = document.getElementById('modal-img');
-    modalLink = document.getElementById('modal-link');
-    modalTechList = document.getElementById('modal-tech-list');
-
-    if (modal) {
-        // Close modal when clicking outside
-        modal.addEventListener('click', (e) => {
-            if (e.target === modal) {
-                closeModal();
-            }
-        });
-    }
-
-    // --- LOAD PROJECTS FROM EXTERNAL FILE ---
-    loadProjects();
+if (menuButton) menuButton.addEventListener('click', () => {
+    const willOpen = menuButton.getAttribute('aria-expanded') !== 'true';
+    menuButton.setAttribute('aria-expanded', String(willOpen));
+    if (siteNav) siteNav.classList.toggle('is-open', willOpen);
+    document.body.classList.toggle('menu-open', willOpen);
 });
 
-// --- Function to load projects from external file ---
-async function loadProjects() {
-    try {
-        const response = await fetch('projects-partial.html');
-        if (!response.ok) {
-            throw new Error('Failed to load projects');
+navLinks.forEach((link) => link.addEventListener('click', closeMenu));
+
+window.addEventListener('resize', () => {
+    if (window.innerWidth > 900) closeMenu();
+});
+
+function updateHeader() {
+    if (header) header.classList.toggle('is-scrolled', window.scrollY > 24);
+}
+
+updateHeader();
+window.addEventListener('scroll', updateHeader, { passive: true });
+
+const year = document.getElementById('year');
+if (year) year.textContent = new Date().getFullYear();
+
+const lightbox = document.getElementById('gallery-lightbox');
+const lightboxImage = document.getElementById('lightbox-image');
+const lightboxTitle = document.getElementById('lightbox-title');
+const lightboxCounter = document.getElementById('lightbox-counter');
+const lightboxClose = document.querySelector('.lightbox-close');
+const lightboxBackdrop = document.querySelector('.lightbox-backdrop');
+const lightboxPrevious = document.querySelector('.lightbox-prev');
+const lightboxNext = document.querySelector('.lightbox-next');
+const galleryTriggers = Array.from(document.querySelectorAll('.gallery-trigger'));
+let activeGallery = [];
+let activeGalleryIndex = 0;
+let lastGalleryTrigger = null;
+
+function renderLightboxImage(animate) {
+    const item = activeGallery[activeGalleryIndex];
+    if (!item || !lightboxImage || !lightboxTitle || !lightboxCounter) return;
+
+    lightboxImage.src = item.dataset.image;
+    lightboxImage.alt = item.dataset.title;
+    lightboxTitle.textContent = item.dataset.title;
+    lightboxCounter.textContent = String(activeGalleryIndex + 1).padStart(2, '0') + ' / ' + String(activeGallery.length).padStart(2, '0');
+
+    if (animate && window.gsap && !reduceMotion) {
+        gsap.fromTo(lightboxImage, { autoAlpha: 0, scale: 0.985 }, { autoAlpha: 1, scale: 1, duration: 0.45, ease: 'power2.out' });
+    }
+}
+
+function openLightbox(trigger) {
+    if (!lightbox) return;
+    const galleryName = trigger.dataset.gallery;
+    activeGallery = galleryTriggers.filter((item) => item.dataset.gallery === galleryName);
+    activeGalleryIndex = activeGallery.indexOf(trigger);
+    lastGalleryTrigger = trigger;
+    renderLightboxImage(false);
+    lightbox.classList.add('is-open');
+    lightbox.setAttribute('aria-hidden', 'false');
+    document.body.classList.add('lightbox-open');
+
+    if (window.gsap && !reduceMotion) {
+        gsap.fromTo(lightbox, { autoAlpha: 0 }, { autoAlpha: 1, duration: 0.3, ease: 'power2.out' });
+        gsap.fromTo('.lightbox-panel', { y: 24, scale: 0.98 }, { y: 0, scale: 1, duration: 0.45, ease: 'power3.out' });
+    }
+
+    window.setTimeout(() => lightboxClose && lightboxClose.focus(), 50);
+}
+
+function closeLightbox() {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+
+    const finishClose = () => {
+        lightbox.classList.remove('is-open');
+        lightbox.setAttribute('aria-hidden', 'true');
+        document.body.classList.remove('lightbox-open');
+        if (window.gsap) {
+            gsap.set(lightbox, { clearProps: 'all' });
+            gsap.set('.lightbox-panel', { clearProps: 'all' });
         }
-        const html = await response.text();
-        const projectsGrid = document.getElementById('projects-grid');
-        if (projectsGrid) {
-            projectsGrid.innerHTML = html;
-            
-            // Re-initialize icons after content is loaded
-            if (window.lucide && typeof window.lucide.createIcons === 'function') {
-                window.lucide.createIcons();
+        if (lastGalleryTrigger) lastGalleryTrigger.focus();
+    };
+
+    if (window.gsap && !reduceMotion) {
+        gsap.to(lightbox, { autoAlpha: 0, duration: 0.25, ease: 'power2.in', onComplete: finishClose });
+    } else {
+        finishClose();
+    }
+}
+
+function changeLightboxImage(direction) {
+    if (!activeGallery.length) return;
+    activeGalleryIndex = (activeGalleryIndex + direction + activeGallery.length) % activeGallery.length;
+    renderLightboxImage(true);
+}
+
+galleryTriggers.forEach((trigger) => trigger.addEventListener('click', () => openLightbox(trigger)));
+if (lightboxClose) lightboxClose.addEventListener('click', closeLightbox);
+if (lightboxBackdrop) lightboxBackdrop.addEventListener('click', closeLightbox);
+if (lightboxPrevious) lightboxPrevious.addEventListener('click', () => changeLightboxImage(-1));
+if (lightboxNext) lightboxNext.addEventListener('click', () => changeLightboxImage(1));
+
+document.addEventListener('keydown', (event) => {
+    if (!lightbox || !lightbox.classList.contains('is-open')) return;
+    if (event.key === 'Escape') closeLightbox();
+    if (event.key === 'ArrowLeft') changeLightboxImage(-1);
+    if (event.key === 'ArrowRight') changeLightboxImage(1);
+});
+
+if (window.gsap && window.ScrollTrigger && !reduceMotion) {
+    gsap.registerPlugin(ScrollTrigger);
+
+    gsap.set('.scroll-progress', { scaleX: 0 });
+    gsap.to('.scroll-progress', {
+        scaleX: 1,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: document.documentElement,
+            start: 'top top',
+            end: 'bottom bottom',
+            scrub: 0.2
+        }
+    });
+
+    const heroTimeline = gsap.timeline({ defaults: { ease: 'power3.out' } });
+    heroTimeline
+        .from('.site-header', { y: -24, autoAlpha: 0, duration: 0.7 })
+        .from('.wordmark-letter', { yPercent: 115, rotate: 2, autoAlpha: 0, duration: 1.1, stagger: 0.055 }, '-=0.35')
+        .from('.hero h1', { y: 54, autoAlpha: 0, duration: 1 }, '-=0.55')
+        .from('.hero-intro', { y: 24, autoAlpha: 0, duration: 0.7 }, '-=0.55')
+        .from('.hero-actions', { y: 18, autoAlpha: 0, duration: 0.6 }, '-=0.45')
+        .from('.hero-image-wrap', { clipPath: 'inset(100% 0 0 0)', duration: 1.25 }, '-=1.25')
+        .from('.image-note', { y: 12, autoAlpha: 0, duration: 0.5 }, '-=0.35');
+
+    const roleWords = gsap.utils.toArray('.role-word');
+    if (roleWords.length > 1) {
+        gsap.set(roleWords, { autoAlpha: 0, y: 8 });
+        gsap.set(roleWords[0], { autoAlpha: 1, y: 0 });
+
+        const roleCycleTimeline = gsap.timeline({ repeat: -1, delay: 1.5 });
+        const roleDwell = 1.65;
+        const roleTransition = 0.55;
+
+        roleWords.forEach((word, index) => {
+            const nextWord = roleWords[(index + 1) % roleWords.length];
+            const transitionStart = (index * (roleDwell + roleTransition)) + roleDwell;
+
+            roleCycleTimeline
+                .to(word, { autoAlpha: 0, y: -8, duration: roleTransition, ease: 'power2.inOut' }, transitionStart)
+                .fromTo(nextWord,
+                    { autoAlpha: 0, y: 8 },
+                    { autoAlpha: 1, y: 0, duration: roleTransition, ease: 'power2.inOut', immediateRender: false },
+                    transitionStart
+                );
+        });
+    }
+
+    gsap.to('.hero-wordmark-inner', {
+        xPercent: 5,
+        yPercent: -10,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+        }
+    });
+
+    gsap.to('.hero-image-wrap img', {
+        yPercent: 8,
+        ease: 'none',
+        scrollTrigger: {
+            trigger: '.hero',
+            start: 'top top',
+            end: 'bottom top',
+            scrub: 1
+        }
+    });
+
+    gsap.utils.toArray('[data-reveal]').forEach((element) => {
+        gsap.from(element, {
+            y: 42,
+            autoAlpha: 0,
+            duration: 0.9,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: element,
+                start: 'top 86%',
+                once: true
             }
-            
-            // Initialize projects after they're loaded
-            allProjects = Array.from(document.querySelectorAll('.project-item'));
-            
-            // Set initial filter to 'all' and apply pagination
-            applyFilterAndPagination();
-        }
-    } catch (error) {
-        console.error('Error loading projects:', error);
-        const projectsGrid = document.getElementById('projects-grid');
-        if (projectsGrid) {
-            projectsGrid.innerHTML = '<p class="text-center text-red-500">Error loading projects. Please refresh the page.</p>';
-        }
-    }
-}
-
-// --- Helper: does a project match the current filter? ---
-function projectMatchesFilter(project, category) {
-    const projectCategory = project.dataset.category;
-    const projectStyle = project.dataset.style;
-
-    const isAll = category === 'all';
-    const isTopLevelCategory = ['3d', 'coding', 'printing'].includes(category);
-    const isStyleCategory = ['lowpoly', 'other', 'psx'].includes(category);
-
-    if (isAll) return true;
-    if (isTopLevelCategory) return projectCategory === category;
-    if (isStyleCategory) return projectStyle === category;
-
-    return false;
-}
-
-// --- Apply filter + pagination ---
-function applyFilterAndPagination() {
-    if (!allProjects.length) {
-        allProjects = Array.from(document.querySelectorAll('.project-item'));
-    }
-
-    const filtered = allProjects.filter(project => projectMatchesFilter(project, currentFilter));
-    const totalPages = Math.max(1, Math.ceil(filtered.length / pageSize));
-
-    // Clamp currentPage
-    if (currentPage > totalPages) currentPage = totalPages;
-    if (currentPage < 1) currentPage = 1;
-
-    // Hide all projects first
-    allProjects.forEach(project => {
-        project.classList.add('hidden');
-        project.classList.remove('animate-fade-in');
+        });
     });
 
-    // Show only projects for current page
-    const startIndex = (currentPage - 1) * pageSize;
-    const endIndex = startIndex + pageSize;
+    gsap.utils.toArray('.project-card').forEach((card) => {
+        gsap.from(card, {
+            y: 70,
+            autoAlpha: 0,
+            duration: 1,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: card,
+                start: 'top 88%',
+                once: true
+            }
+        });
+    });
 
-    filtered.forEach((project, index) => {
-        if (index >= startIndex && index < endIndex) {
-            project.classList.remove('hidden');
-            project.classList.add('animate-fade-in');
+    ScrollTrigger.batch('.gallery-item', {
+        start: 'top 88%',
+        once: true,
+        onEnter: (batch) => gsap.fromTo(batch,
+            { y: 58, autoAlpha: 0 },
+            { y: 0, autoAlpha: 1, duration: 0.85, stagger: 0.1, ease: 'power3.out', overwrite: true }
+        )
+    });
+
+    gsap.utils.toArray('.gallery-image img').forEach((image) => {
+        gsap.to(image, {
+            yPercent: 7,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: image,
+                start: 'top bottom',
+                end: 'bottom top',
+                scrub: 1.2
+            }
+        });
+    });
+
+    const motionMedia = gsap.matchMedia();
+    motionMedia.add('(min-width: 901px)', () => {
+        const horizontalSections = [
+            { section: '.isometric-showcase', track: '.iso-track' },
+            { section: '.prints-showcase', track: '.prints-track' }
+        ];
+        const horizontalTweens = [];
+
+        horizontalSections.forEach((config) => {
+            const section = document.querySelector(config.section);
+            const track = document.querySelector(config.track);
+            if (!section || !track) return;
+
+            const travelDistance = () => Math.max(0, track.scrollWidth - window.innerWidth + (window.innerWidth * 0.08));
+            horizontalTweens.push(gsap.to(track, {
+                x: () => -travelDistance(),
+                ease: 'none',
+                scrollTrigger: {
+                    trigger: section,
+                    start: 'top top',
+                    end: () => '+=' + travelDistance(),
+                    pin: true,
+                    scrub: 1,
+                    anticipatePin: 1,
+                    invalidateOnRefresh: true
+                }
+            }));
+        });
+
+        return () => {
+            horizontalTweens.forEach((tween) => tween.kill());
+            gsap.set(['.iso-track', '.prints-track'], { clearProps: 'transform' });
+        };
+    });
+
+    gsap.from('.iso-card', {
+        y: 45,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+            trigger: '.isometric-showcase',
+            start: 'top 75%',
+            once: true
         }
     });
 
-    // Update filter button styles
-    const buttons = document.querySelectorAll('.filter-btn');
-    buttons.forEach(btn => {
-        btn.classList.remove('bg-neo-black', 'text-white');
-        btn.classList.add('bg-white', 'text-black');
+    gsap.from('.print-card', {
+        y: 45,
+        autoAlpha: 0,
+        duration: 0.8,
+        stagger: 0.08,
+        ease: 'power3.out',
+        scrollTrigger: {
+            trigger: '.prints-showcase',
+            start: 'top 75%',
+            once: true
+        }
     });
 
-    const activeBtnId = 'btn-' + currentFilter;
-    const activeBtn = document.getElementById(activeBtnId);
-    if (activeBtn) {
-        activeBtn.classList.remove('bg-white', 'text-black');
-        activeBtn.classList.add('bg-neo-black', 'text-white');
-    }
-
-    // Update pagination controls
-    renderPaginationControls(totalPages);
-}
-
-// --- Filter Functionality (called from HTML buttons) ---
-function filterProjects(category) {
-    currentFilter = category;
-    currentPage = 1; // reset to first page when filter changes
-    applyFilterAndPagination();
-}
-
-// --- Pagination Controls ---
-function renderPaginationControls(totalPages) {
-    const paginationContainer = document.getElementById('projects-pagination');
-    if (!paginationContainer) return;
-
-    paginationContainer.innerHTML = '';
-
-    if (totalPages <= 1) {
-        // nothing to paginate, hide container
-        paginationContainer.classList.add('hidden');
-        return;
-    }
-
-    paginationContainer.classList.remove('hidden');
-
-    // Prev button
-    const prevBtn = document.createElement('button');
-    prevBtn.textContent = 'Prev';
-    prevBtn.className = 'px-3 py-1 border-2 border-black bg-white font-bold mr-2 hover:bg-neo-yellow transition-colors';
-    prevBtn.disabled = currentPage === 1;
-    prevBtn.onclick = () => goToPage(currentPage - 1);
-    paginationContainer.appendChild(prevBtn);
-
-    // Page number buttons
-    for (let i = 1; i <= totalPages; i++) {
-        const btn = document.createElement('button');
-        btn.textContent = i;
-        btn.className = 'px-3 py-1 border-2 border-black font-bold mx-1 transition-colors ' +
-            (i === currentPage ? 'bg-neo-black text-white' : 'bg-white hover:bg-neo-yellow');
-        btn.onclick = () => goToPage(i);
-        paginationContainer.appendChild(btn);
-    }
-
-    // Next button
-    const nextBtn = document.createElement('button');
-    nextBtn.textContent = 'Next';
-    nextBtn.className = 'px-3 py-1 border-2 border-black bg-white font-bold ml-2 hover:bg-neo-yellow transition-colors';
-    nextBtn.disabled = currentPage === totalPages;
-    nextBtn.onclick = () => goToPage(currentPage + 1);
-    paginationContainer.appendChild(nextBtn);
-}
-
-function goToPage(page) {
-    currentPage = page;
-    applyFilterAndPagination();
-}
-
-// --- MODAL LOGIC ---
-function openModal(title, desc, imgSrc) {
-    if (!modal || !modalContent || !modalTitle || !modalDesc || !modalImg) {
-        return;
-    }
-
-    // Reset modal gallery/link state
-    modalImages = [];
-    modalImageIndex = 0;
-
-    let primaryImage = imgSrc;
-    let externalLink = null;
-
-    // Support multiple images + link encoded as "img1,img2,img3|link"
-    if (typeof imgSrc === 'string' && imgSrc.includes('|')) {
-        const [imagesPart, linkPart] = imgSrc.split('|');
-        externalLink = linkPart || null;
-
-        const parts = imagesPart.split(',').map(p => p.trim()).filter(Boolean);
-        if (parts.length > 0) {
-            modalImages = parts;
-            primaryImage = parts[0];
+    gsap.fromTo('.timeline-line',
+        { scaleY: 0 },
+        {
+            scaleY: 1,
+            ease: 'none',
+            scrollTrigger: {
+                trigger: '.timeline',
+                start: 'top 72%',
+                end: 'bottom 72%',
+                scrub: 0.6
+            }
         }
-    }
+    );
 
-    // Populate content
-    modalTitle.textContent = title;
-    modalDesc.textContent = desc;
-    modalImg.src = primaryImage;
+    gsap.utils.toArray('.timeline-item').forEach((item) => {
+        gsap.from(item, {
+            x: 36,
+            autoAlpha: 0,
+            duration: 0.8,
+            ease: 'power3.out',
+            scrollTrigger: {
+                trigger: item,
+                start: 'top 80%',
+                once: true
+            }
+        });
+    });
 
-    // Update external link (if provided)
-    if (modalLink) {
-        if (externalLink) {
-            modalLink.href = externalLink;
-            modalLink.classList.remove('pointer-events-none', 'opacity-50');
-        } else {
-            modalLink.href = '#';
-            modalLink.classList.add('pointer-events-none', 'opacity-50');
-        }
-    }
-
-    // Show/hide gallery controls
-    const prevBtn = document.getElementById('modal-prev');
-    const nextBtn = document.getElementById('modal-next');
-    const hasGallery = modalImages.length > 1;
-
-    if (prevBtn && nextBtn) {
-        if (hasGallery) {
-            prevBtn.classList.remove('hidden');
-            nextBtn.classList.remove('hidden');
-        } else {
-            prevBtn.classList.add('hidden');
-            nextBtn.classList.add('hidden');
-        }
-    }
-
-    // Show modal
-    modal.classList.remove('hidden');
-    // Small delay to allow display:block to apply before opacity transition
-    setTimeout(() => {
-        modal.classList.remove('opacity-0');
-        modalContent.classList.remove('scale-95');
-        modalContent.classList.add('scale-100');
-        if (window.lucide && typeof window.lucide.createIcons === 'function') {
-            window.lucide.createIcons(); // Re-render icons inside the modal
-        }
-    }, 10);
-
-    document.body.classList.add('modal-open'); // Prevent background scroll
+    ScrollTrigger.refresh();
+    window.addEventListener('load', () => ScrollTrigger.refresh(), { once: true });
 }
-
-function closeModal() {
-    if (!modal || !modalContent) {
-        return;
-    }
-
-    modal.classList.add('opacity-0');
-    modalContent.classList.remove('scale-100');
-    modalContent.classList.add('scale-95');
-
-    setTimeout(() => {
-        modal.classList.add('hidden');
-        document.body.classList.remove('modal-open');
-    }, 300);
-}
-
-function nextModalImage() {
-    if (!modalImages.length) return;
-    modalImageIndex = (modalImageIndex + 1) % modalImages.length;
-    modalImg.src = modalImages[modalImageIndex];
-}
-
-function prevModalImage() {
-    if (!modalImages.length) return;
-    modalImageIndex = (modalImageIndex - 1 + modalImages.length) % modalImages.length;
-    modalImg.src = modalImages[modalImageIndex];
-}
-
-

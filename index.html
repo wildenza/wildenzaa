@@ -1,401 +1,434 @@
-﻿<!DOCTYPE html>
-<html lang="ro">
+<!doctype html>
+<html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>PORTFOLIO_v1.0 // 3D & DEV</title>
-    
-    <!-- Tailwind CSS --><script src="https://cdn.tailwindcss.com"></script>
-    
-    <!-- Google Fonts --><link rel="preconnect" href="https://fonts.googleapis.com">
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Portfolio of Flavius Roiliand — newsletter specialist, digital creator, 3D artist and front-end developer.">
+    <meta name="theme-color" content="#F0F0F0">
+    <title>Flavius Roiliand — Digital Creator</title>
+
+    <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link href="https://fonts.googleapis.com/css2?family=Space+Mono:ital,wght@0,400;0,700;1,400&family=Archivo+Black&display=swap" rel="stylesheet">
-    <!-- Custom CSS -->
+    <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600&family=Manrope:wght@400;500;600;700&display=swap" rel="stylesheet">
     <link rel="stylesheet" href="styles.css">
-
-    <!-- Lucide Icons --><script src="https://unpkg.com/lucide@latest"></script>
 </head>
-<body class="font-mono text-neo-black selection:bg-neo-pink selection:text-white">
+<body>
+    <div class="scroll-progress" aria-hidden="true"></div>
 
-    <!-- Navigation --><nav class="fixed top-0 w-full z-50 bg-white border-b-4 border-black px-4 py-3 flex justify-between items-center">
-        <div class="text-xl font-bold tracking-tighter bg-black text-white px-2 py-1 transform -rotate-2">
-            DEV_ART_3D
-        </div>
-        <div class="hidden md:flex gap-4">
-            <a href="#about" class="hover:underline decoration-4 decoration-neo-blue underline-offset-4 font-bold">ABOUT ME</a>
-            <a href="#history" class="hover:underline decoration-4 decoration-neo-pink underline-offset-4 font-bold">HISTORY</a>
-            <a href="#skills" class="hover:underline decoration-4 decoration-neo-yellow underline-offset-4 font-bold">SKILLS</a>
-            <a href="#work" class="hover:underline decoration-4 decoration-neo-pink underline-offset-4 font-bold">PORTOFOLIO</a>
-            <a href="#shop" class="hover:underline decoration-4 decoration-neo-green underline-offset-4 font-bold">SHOP</a>
-            <a href="#contact" class="hover:underline decoration-4 decoration-neo-blue underline-offset-4 font-bold">CONTACT</a>
-        </div>
-        <button class="md:hidden border-2 border-black p-2 bg-neo-yellow shadow-neo active:shadow-neo-hover active:translate-x-1 active:translate-y-1" onclick="document.getElementById('mobile-menu').classList.toggle('hidden')">
-            <i data-lucide="menu"></i>
+    <header class="site-header">
+        <a class="brand" href="#top" aria-label="Flavius Roiliand, home">
+            <span class="brand-mark">FR</span>
+            <span class="brand-name">Flavius Roiliand</span>
+        </a>
+
+        <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-nav">
+            <span></span><span></span>
+            <span class="sr-only">Open menu</span>
         </button>
-    </nav>
 
-    <!-- Mobile Menu --><div id="mobile-menu" class="hidden fixed top-16 left-0 w-full bg-neo-yellow border-b-4 border-black z-40 p-4 flex flex-col gap-4 md:hidden shadow-neo-deep">
-        <a href="#about" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">ABOUT ME</a>
-        <a href="#history" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">HISTORY</a>
-        <a href="#skills" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">SKILLS</a>
-        <a href="#work" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">PORTOFOLIO</a>
-        <a href="#shop" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">SHOP</a>
-        <a href="#contact" class="text-2xl font-bold border-2 border-black bg-white p-2 shadow-neo">CONTACT</a>
-    </div>
-
-    <!-- Hero Section with Spline --><header class="mt-20 container mx-auto px-4 py-12 grid grid-cols-1 lg:grid-cols-2 gap-8 min-h-[80vh] items-center relative overflow-hidden">
-        <!-- Elemente decorative Ă®n Hero Section --><div class="deco-window top-20 left-10 hidden lg:block">_TXT</div>
-        <div class="deco-star top-40 left-1/4 hidden lg:block"></div>
-        <div class="deco-arrow top-60 left-20 transform -rotate-45 hidden lg:block"></div>
-        <div class="deco-pin bottom-20 right-1/4 hidden lg:block"></div>
-        <div class="deco-window bottom-10 right-10 transform rotate-12 hidden lg:block">INFO</div>
-
-        <div class="flex flex-col gap-6 z-10">
-            <div class="reveal-up inline-block bg-neo-green border-4 border-black p-2 w-fit font-bold shadow-neo transform rotate-1">
-                ELEGY CONTESTED
-            </div>
-            <h1 class="reveal-up delay-100 text-5xl md:text-7xl font-display font-black leading-none bg-white border-4 border-black p-6 shadow-neo-deep">
-                DIGITAL <br>
-                <span class="text-transparent bg-clip-text bg-gradient-to-r from-neo-lightblue to-neo-orange" style="-webkit-text-stroke: 2px black;">CREATOR</span><br>
-                & CODER.
-            </h1>
-            <p class="reveal-up delay-200 text-xl bg-white border-4 border-black p-4 shadow-neo max-w-md">
-                
-                Specialized in 3D modeling/3D printing, game-dev assets, and creative programming. Cool & fun results.
-            </p>
-            <div class="reveal-up delay-300 flex gap-4 flex-wrap">
-                <a href="#work" class="bg-neo-black text-white border-4 border-black px-8 py-4 font-bold text-lg shadow-neo hover:bg-neo-pink hover:text-black transition-colors active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">
-                    DISPLAY WORKS
-                </a>
-                <a href="https://www.artstation.com/wildenza" target="_blank" class="bg-white border-4 border-black p-4 shadow-neo hover:bg-neo-blue transition-colors active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">
-                    <i data-lucide="aperture"></i>
-                </a>
-            </div>
-        </div>
-        
-        <!-- SPLINE VIEWER CONTAINER --><div class="reveal-right relative w-full h-[500px] border-4 border-black bg-white shadow-neo-deep overflow-hidden" id="spline-container">
-            <!-- Loading Overlay --><div id="spline-loading-overlay" class="absolute inset-0 z-20 spline-loading-overlay flex flex-col justify-center items-center">
-                <div class="text-3xl font-bold mb-4 animate-pulse">LOADING_3D_ASSET...</div>
-                <div class="w-24 h-2 bg-neo-pink border-2 border-neo-yellow"></div>
-            </div>
-            <div class="absolute top-2 left-2 bg-neo-yellow border-2 border-black px-2 z-10 font-bold text-xs">WIE INTERACTIVE</div>
-            <iframe id="main-spline-iframe" src="https://my.spline.design/miniroomartcopy-vSsVbyiLTpgPoUk3Qkcf1p94/" frameborder="0" width="100%" height="100%"></iframe>
-        </div>
+        <nav class="site-nav" id="site-nav" aria-label="Main navigation">
+            <a href="#work">Projects</a>
+            <a href="#gallery">3D Gallery</a>
+            <a href="#experience">Experience</a>
+            <a href="#about">About</a>
+            <a href="#shop">Assets</a>
+            <a class="nav-cta" href="mailto:wildenza@protonmail.com">Let's talk</a>
+        </nav>
     </header>
 
-    <!-- Marquee Separator --><div class="bg-neo-black text-white border-y-4 border-black py-4 text-2xl font-display marquee-container">
-        <div class="marquee-content">
-            3D MODELING /// UNITY /// 3D PRINTING /// ASSET CREATION /// TEXTURING /// 3D MODELING /// SUBSTANCE PAINTER /// PSX MODELLING /// 3D PRINTING /// ASSET CREATION /// STYLIZED TEXTURING ///
-        </div>
-    </div>
-
-    <!-- NEW: About Me Section (Fundal alb, text negru) --><section id="about" class="container mx-auto px-4 py-20 relative overflow-hidden">
-        <!-- Elemente decorative pentru About Me --><div class="deco-star top-10 right-10 bg-neo-orange transform rotate-15 hidden lg:block"></div>
-        <div class="deco-pin bottom-5 left-20 transform -rotate-10 hidden lg:block"></div>
-
-        <div class="reveal-up bg-white border-4 border-black p-8 shadow-neo-deep max-w-4xl mx-auto z-10 relative">
-            <div class="flex items-center gap-4 mb-6 border-b-4 border-black pb-4">
-                <i data-lucide="user" class="w-8 h-8 text-neo-black"></i>
-                <h2 class="text-4xl font-display">ABOUT ME.</h2>
+    <main id="top">
+        <section class="hero section-shell" aria-labelledby="hero-title">
+            <div class="hero-wordmark" aria-label="Wildenza">
+                <span class="hero-wordmark-inner" aria-hidden="true">
+                    <span class="wordmark-letter">W</span><span class="wordmark-letter">i</span><span class="wordmark-letter">l</span><span class="wordmark-letter">d</span><span class="wordmark-letter">e</span><span class="wordmark-letter">n</span><span class="wordmark-letter">z</span><span class="wordmark-letter">a</span>
+                </span>
             </div>
-            
-            <p class="reveal-up delay-100 text-xl leading-relaxed mb-6 font-bold">
-                I define myself as a Digital Creator. I chase smooth and functional work with efficient solutions and a brutalist aesthetic, where raw materials like
-<span style="color: orange;">low-poly geometry</span>,
-<span style="color: #ff0000;">PSX-style textures</span>,
-and even <span style="color: #00ff00;">bare lines of code</span> are treated as part of the aesthetic.
-
-My workflow spans the entire asset-development pipeline: from concepting in Blender, to low-poly modeling and retro texturing, to implementation and optimization. Beyond game assets, I also work with <span style="color: #8000ff;">3D printing </span>custom models, functional prints, and hand-painted pieces plus the occasional just-for-fun websites.
-            </p>
-            <p class="reveal-up delay-200 text-lg">
-                 
-            </p>
-            <div class="reveal-up delay-300 mt-6 pt-4 border-t-2 border-black flex justify-end">
-                <a href="#contact" class="bg-neo-yellow border-2 border-black px-4 py-2 font-bold shadow-neo hover:bg-neo-orange hover:text-black transition-colors">START PROJECT</a>
-            </div>
-        </div>
-    </section>
-
-    <!-- NEW: Experience Timeline / History --><section id="history" class="container mx-auto px-4 py-20 relative overflow-hidden">
-        <!-- Elemente decorative pentru History --><div class="deco-arrow top-20 right-20 transform rotate-10 hidden lg:block"></div>
-        <div class="deco-window bottom-40 left-10 transform -rotate-8 hidden lg:block">LOG</div>
-        
-        <div class="reveal-left mb-12 relative z-10">
-            <h2 class="text-4xl font-display inline-block bg-neo-pink border-4 border-black px-4 py-2 shadow-neo transform rotate-1 text-white">
-                EXPERIENCE_LOG
-            </h2>
-        </div>
-
-        <div class="relative max-w-4xl mx-auto">
-            <!-- Vertical Timeline Line --><div class="absolute left-4 top-0 w-2 h-full bg-white border-4 border-black md:left-1/2 md:-translate-x-1/2 -z-0" style="margin-top: 1.25rem;"></div>
-
-            <!-- Timeline Item 1 --><div class="reveal-left mb-16 flex justify-start md:justify-end md:pr-12 relative z-10">
-                <!-- Marker --><div class="absolute left-4 top-0 w-10 h-10 bg-neo-green border-4 border-black rounded-full flex items-center justify-center -translate-x-1/2 md:left-1/2 md:-translate-x-1/2 z-10">
-                    <i data-lucide="rocket" class="w-5 h-5 text-neo-black"></i>
-                </div>
-                <div class="w-full md:w-1/2 md:mr-10">
-                    <div class="bg-white border-4 border-black p-6 shadow-neo transform md:-translate-x-full md:mr-10">
-                        <p class="text-xs font-bold text-gray-600">2022 - Present</p>
-                        <h3 class="text-xl font-bold mb-1">Freelance 3D Asset Creator</h3>
-                        <p class="text-sm"> Freelance</p>
-                        <p class="mt-2 text-sm">Responsible for creating 3D assets for games and other project, including low-poly models, PSX-style models and more.</p>
-                    </div>
+            <div class="hero-copy">
+                <h1 id="hero-title"><span class="hero-role-line"><span class="hero-role-main">3D Artist.</span><span class="role-cycle" aria-hidden="true"><span class="role-word">PSX</span><span class="role-word">Stylized</span><span class="role-word">Low Poly</span></span></span><br><span class="hero-accent">Coder.</span><br>Newsletter Specialist.</h1>
+                <p class="hero-intro">I'm Flavius — creating stylized 3D worlds, useful web experiences and clear digital communication.</p>
+                <div class="hero-actions">
+                    <a class="button button-dark" href="#work">Explore selected work</a>
+                    <a class="text-link" href="https://www.artstation.com/wildenza" target="_blank" rel="noreferrer">View ArtStation</a>
+                    <a class="text-link" href="https://github.com/wildenza" target="_blank" rel="noreferrer">GitHub</a>
                 </div>
             </div>
 
-            <div class="reveal-right mb-16 flex justify-end md:justify-start md:pl-12 relative z-10">
-                <div class="absolute left-4 top-0 w-10 h-10 bg-neo-yellow border-4 border-black rounded-full flex items-center justify-center -translate-x-1/2 md:left-1/2 md:-translate-x-1/2 z-10">
-                    <i data-lucide="wrench" class="w-5 h-5 text-neo-black"></i>
+            <div class="hero-visual" aria-label="Featured 3D environment artwork">
+                <div class="hero-image-wrap">
+                    <img src="Media/Other/flavius-roiliand-artstation1.jpg" alt="Stylized fantasy environment with a runic stone and glowing hammer">
                 </div>
-                <div class="w-full md:w-1/2 md:ml-10">
-                    <div class="bg-white border-4 border-black p-6 shadow-neo transform md:translate-x-full md:ml-10">
-                        <p class="text-xs font-bold text-gray-600">July 2024-August 2024</p>
-                        <h3 class="text-xl font-bold mb-1">Introduction to AWS, Linux & Cloud</h3>
-                        <p class="text-sm">Softserve</p>
-                        <p class="mt-2 text-sm">I took part in a summer practice programme within UVT, where I learned about Cloud platforms, Linux and more</p>
-                    </div>
+                <div class="image-note">
+                    <span>Featured work</span>
+                    <span>3D environment</span>
+                </div>
+            </div>
+        </section>
+
+        <section class="intro section-shell" id="about" aria-labelledby="intro-title">
+            <p class="section-kicker" data-reveal>About</p>
+            <div class="intro-grid">
+                <h2 id="intro-title" data-reveal><span class="intro-title-block">Art x Tech</span></h2>
+                <div class="intro-copy" data-reveal>
+                    <p>My practice moves between newsletter production, front-end development, 3D art and physical making. The medium changes; the goal stays the same: make the idea useful and visually considered.</p>
+                    <p>I enjoy taking a project from an early concept through design, production and the details that make the final result feel complete.</p>
+                    <p class="about-highlight"><strong>Beyond game assets, I also work with 3D printing custom models, functional prints, and hand-painted pieces plus the occasional just-for-fun websites.</strong></p>
                 </div>
             </div>
 
-           <div class="reveal-left mb-16 flex justify-start md:justify-end md:pr-12 relative z-10">
-                <div class="absolute left-4 top-0 w-10 h-10 bg-neo-blue border-4 border-black rounded-full flex items-center justify-center -translate-x-1/2 md:left-1/2 md:-translate-x-1/2 z-10">
-                    <i data-lucide="graduation-cap" class="w-5 h-5 text-neo-black"></i>
+            <div class="capabilities" data-reveal>
+                <div class="capability">
+                    <h3>Newsletter & digital</h3>
+                    <p>Campaign production, visual communication and consistent delivery.</p>
                 </div>
-                <!-- DIV EXPERIENTA -->
-                <!-- <div class="w-full md:w-1/2 md:mr-10">
-                    <div class="bg-white border-4 border-black p-6 shadow-neo transform md:-translate-x-full md:mr-10">
-                        <p class="text-xs font-bold text-gray-600">2016 - 2020</p>
-                        <h3 class="text-xl font-bold mb-1">LicenČ›Ä Programare</h3>
-                        <p class="text-sm">Universitatea Tehnica</p>
-                        <p class="mt-2 text-sm">Specializare pe structuri de date Č™i optimizare algoritmicÄ.</p>
-                    </div>
-                </div> -->
-            </div>
-            
-            <!-- Final Marker --><div class="absolute left-4 bottom-0 w-10 h-10 bg-neo-pink border-4 border-black rounded-full flex items-center justify-center -translate-x-1/2 md:left-1/2 md:-translate-x-1/2 z-10">
-                <i data-lucide="circle-dot" class="w-5 h-5 text-neo-black"></i>
-            </div>
-        </div>
-    </section>
-
-    <!-- Tech Stack / Skills Section --><section id="skills" class="container mx-auto px-4 py-16 relative overflow-hidden">
-        <!-- Elemente decorative pentru Skills --><div class="deco-star top-20 left-1/4 bg-neo-lightblue transform rotate-30 hidden lg:block"></div>
-        <div class="deco-window bottom-10 right-1/4 transform rotate-5 hidden lg:block">SKL</div>
-
-        <div class="reveal-left mb-12 relative z-10">
-            <h2 class="text-4xl font-display inline-block bg-neo-yellow border-4 border-black px-4 py-2 shadow-neo transform -rotate-1">
-                TECH STACK & TOOLS
-            </h2>
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-8 relative z-10">
-            <!-- Code Skills --><div class="reveal-up delay-100 bg-white text-neo-black border-4 border-black p-6 shadow-neo-deep">
-                <div class="flex items-center gap-3 mb-6 border-b-2 border-neo-black pb-2">
-                    <i data-lucide="terminal" class="text-neo-green"></i>
-                    <h3 class="text-2xl font-bold text-neo-black">CODING_ENV</h3>
+                <div class="capability">
+                    <h3>3D & visual design</h3>
+                    <p>Modeling, texturing, rendering and art direction for digital scenes.</p>
                 </div>
-                <div class="flex flex-wrap gap-3 font-mono">
-                    <span class="bg-neo-lightblue text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">SQL</span>
-                    <span class="bg-neo-pink text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">JavaScript</span>
-                    <span class="bg-neo-yellow text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">C++</span>
-                    <span class="bg-gray-200 text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Git & GitHub</span>
-                    <span class="bg-neo-green text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">HTML & CSS</span>
-                    <span class="bg-purple-400 text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">VS Code</span>
-                     <span class="bg-cyan-400 text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">PYTHON</span>
-                </div>
-                <p class="mt-6 text-sm border-t-2 border-neo-black pt-4 text-gray-600">
-                    Loading for more...
-                </p>
-            </div>
-
-            <!-- Art Skills --><div class="reveal-up delay-200 bg-white border-4 border-black p-6 shadow-neo-deep">
-                <div class="flex items-center gap-3 mb-6 border-b-2 border-black pb-2">
-                    <i data-lucide="palette" class="text-neo-black"></i>
-                    <h3 class="text-2xl font-bold">ART_SUITE</h3>
-                </div>
-                <div class="flex flex-wrap gap-3">
-                    <span class="bg-neo-orange text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Blender 3D</span>
-                    <span class="bg-blue-500 text-white border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Substance Painter</span>
-                    <span class="bg-purple-500 text-white border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Canva</span>
-                    <span class="bg-green-500 text-white border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Photoshop</span>
-                    <span class="bg-neo-lightblue text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Spline</span>
-                    <span class="bg-gray-300 text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">BambuLab / 3D Print</span>
-                    <span class="bg-green-500 text-black border-2 border-black px-3 py-1 font-bold shadow-[2px_2px_0px_0px_#000]">Marmoset Toolbag</span>
-                </div>
-                <p class="mt-6 text-sm border-t-2 border-black pt-4">
-                    Focus on fun & efficient assets ranging from low-poly models to PSX-style models and more.
-                </p>
-            </div>
-        </div>
-    </section>
-
-    <!-- Portfolio Section --><section id="work" class="container mx-auto px-4 py-20 relative overflow-hidden">
-        <!-- Elemente decorative pentru Portfolio --><div class="deco-pin top-10 right-40 transform rotate-10 hidden lg:block"></div>
-        <div class="deco-arrow bottom-20 left-40 transform rotate-30 hidden lg:block"></div>
-
-        <div class="reveal-up flex justify-between items-end mb-12 border-b-4 border-black pb-4 relative z-10">
-            <h2 class="text-5xl font-display text-white">PROJECTS.</h2>
-            <span class="text-xl font-bold bg-neo-pink border-2 border-black px-2 shadow-neo hidden md:block text-white">SELECTED WORKS</span>
-        </div>
-
-        <!-- Filter Tabs --><div class="reveal-up delay-100 flex gap-4 mb-8 overflow-x-auto pb-4 relative z-10">
-            <button onclick="filterProjects('all')" id="btn-all" class="filter-btn bg-neo-black text-white border-4 border-black px-6 py-2 font-bold shadow-neo active:translate-x-1 active:translate-y-1 active:shadow-neo-hover transition-all">ALL</button>
-            <button onclick="filterProjects('coding')" id="btn-coding" class="filter-btn bg-white hover:bg-neo-lightblue border-4 border-black px-6 py-2 font-bold shadow-neo transition-all active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">CODING</button>
-             <button onclick="filterProjects('printing')" id="btn-printing" class="filter-btn bg-white hover:bg-neo-green border-4 border-black px-6 py-2 font-bold shadow-neo transition-all active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">PRINTING</button>
-      
-            <button onclick="filterProjects('lowpoly')" id="btn-lowpoly" class="filter-btn bg-white hover:bg-neo-yellow border-4 border-black px-6 py-2 font-bold shadow-neo transition-all active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">LOW POLY</button>
-            <button onclick="filterProjects('other')" id="btn-other" class="filter-btn bg-white hover:bg-neo-pink border-4 border-black px-6 py-2 font-bold shadow-neo transition-all active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">OTHER</button>
-            <button onclick="filterProjects('psx')" id="btn-psx" class="filter-btn bg-white hover:bg-neo-blue border-4 border-black px-6 py-2 font-bold shadow-neo transition-all active:translate-x-1 active:translate-y-1 active:shadow-neo-hover">PSX</button>
-            
-        </div>
-
-        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8 relative z-10" id="projects-grid">
-            <!-- Projects will be loaded here via JavaScript -->
-        </div>
-
-        <!-- Pagination Controls -->
-        <div id="projects-pagination" class="mt-8 flex justify-center items-center gap-2"></div>
-    </section>
-
-    <!-- Shop & Assets Section (Fundal schimbat la Portocaliu Deschis) --><section id="shop" class="bg-neo-orange border-y-4 border-black py-20 relative overflow-hidden">
-        <!-- Decorative Grid Background --><div class="absolute inset-0 opacity-10" style="background-image: linear-gradient(#000 2px, transparent 2px), linear-gradient(90deg, #000 2px, transparent 2px); background-size: 40px 40px;"></div>
-
-        <div class="container mx-auto px-4 relative z-10">
-            <div class="bg-white border-4 border-black p-8 shadow-neo-deep max-w-4xl mx-auto">
-                <h2 class="reveal-up text-4xl md:text-6xl font-display mb-8 text-center underline decoration-4 decoration-neo-green underline-offset-8">SHOP & ASSETS</h2>
-                
-                <div class="grid grid-cols-1 md:grid-cols-2 gap-8">
-                    <!-- Shop Category: Digital -->
-                    <div class="reveal-left border-4 border-black p-6 bg-neo-bg hover:bg-white transition-colors">
-                        <div class="flex items-center gap-4 mb-4">
-                            <i data-lucide="box" class="w-10 h-10"></i>
-                            <h3 class="text-2xl font-bold">GAME ASSETS</h3>
-                        </div>
-                        <p class="mb-6 font-bold">3D LOW POLY ASSET PACKS, PSX-STYLE MODELS AND MORE.</p>
-                        <div class="flex flex-col gap-3">
-                            <a href="https://wildenza.itch.io/" target="_blank" class="flex justify-between items-center bg-neo-pink border-2 border-black p-3 font-bold hover:pl-5 transition-all shadow-neo-hover">
-                                <span>ITCH.IO</span>
-                                <i data-lucide="gamepad-2"></i>
-                            </a>
-                            <a href="https://assetstore.unity.com/publishers/103095" target="_blank" class="flex justify-between items-center bg-neo-black text-white border-2 border-black p-3 font-bold hover:pl-5 transition-all shadow-neo-hover">
-                                <span>UNITY ASSET STORE</span>
-                                <i data-lucide="cuboid"></i>
-                            </a>
-                            <a href="https://www.artstation.com/wildenza" target="_blank" class="flex justify-between items-center bg-neo-blue border-2 border-black p-3 font-bold hover:pl-5 transition-all shadow-neo-hover">
-                                <span>ARTSTATION</span>
-                                <i data-lucide="image"></i>
-                            </a>
-                        </div>
-                    </div>
-
-                    
-                    <div class="reveal-right border-4 border-black p-6 bg-neo-bg hover:bg-white transition-colors">
-                        <div class="flex items-center gap-4 mb-4">
-                            <i data-lucide="printer" class="w-10 h-10"></i>
-                            <h3 class="text-2xl font-bold">3D PRINTS</h3>
-                        </div>
-                        <p class="mb-6 font-bold">Phisical Objects, Prints and More.</p>
-                        <div class="flex flex-col gap-3">
-                            
-                            <a href="https://wildenza3dprints.etsy.com" target="_blank" class="flex justify-between items-center bg-neo-lightblue text-black border-2 border-black p-3 font-bold hover:pl-5 transition-all shadow-neo-hover">
-                                <span>ETSY SHOP</span>
-                                <i data-lucide="shopping-bag"></i>
-                            </a>
-                            <a href="https://www.instagram.com/wildenzaprints/" target="_blank" class="flex justify-between items-center bg-neo-yellow border-2 border-black p-3 font-bold hover:pl-5 transition-all shadow-neo-hover">
-                                <span>INSTAGRAM PRINTS </span>
-                                <i data-lucide="instagram"></i>
-                            </a>
-                        </div>
-                    </div>
+                <div class="capability">
+                    <h3>Code & interaction</h3>
+                    <p>Responsive interfaces and purposeful motion built for the web.</p>
                 </div>
             </div>
-        </div>
-    </section>
+        </section>
 
-    <!-- Footer / Contact --><footer id="contact" class="bg-neo-black text-white pt-20 pb-10 border-t-4 border-black">
-        <div class="container mx-auto px-4">
-            <div class="grid grid-cols-1 md:grid-cols-2 gap-12 mb-12">
-                <div class="reveal-left">
-                    <h2 class="text-5xl font-display mb-6 text-neo-green">LET'S TALK.</h2>
-                    <p class="text-xl mb-8 max-w-md font-mono">Have something in your mind? Want a custom 3D asset or print? Send me a message.</p>
-                    
-                    <div class="inline-block relative group">
-                        <a href="mailto:contact@email.com" class="text-2xl md:text-4xl font-bold border-b-4 border-neo-pink hover:bg-neo-pink hover:text-black transition-colors p-2 block">
-                            wildenza@protonmail.com
-                        </a>
-                        <div class="absolute -right-12 top-0 hidden group-hover:block bg-white text-black border-2 border-black p-1 text-xs font-bold transform rotate-12">
-                            MESSAGE ME!
-                        </div>
-                    </div>
+        <section class="work section-shell" id="work" aria-labelledby="work-title">
+            <div class="section-heading" data-reveal>
+                <div>
+                    <p class="section-kicker">Selected work</p>
+                    <h2 id="work-title">A mix of pixels, polygons and physical objects.</h2>
                 </div>
+                <p>Curated projects across development, 3D art and fabrication.</p>
+            </div>
 
-                <div class="reveal-right flex flex-col justify-center items-start md:items-end gap-4">
-                    <!-- Artstation foloseste Portocaliu Deschis ca fundal -->
-                    <a href="https://www.artstation.com/wildenza" target="_blank" class="w-full md:w-auto text-center bg-neo-orange text-black border-4 border-white px-8 py-4 font-bold text-xl shadow-[4px_4px_0px_0px_#ffffff] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                        ARTSTATION
+            <div class="project-grid project-grid-compact">
+                <article class="project-card project-card-wide">
+                    <a class="project-media" href="https://github.com/wildenza/TimisoaraRUN" target="_blank" rel="noreferrer" aria-label="View Timisoara Run on GitHub">
+                        <img src="Media/Coding/Timis1.png" alt="Timisoara Run website landing page" loading="lazy">
                     </a>
-                    <a href="https://linkedin.com" target="_blank" class="w-full md:w-auto text-center bg-neo-green text-black border-4 border-white px-8 py-4 font-bold text-xl shadow-[4px_4px_0px_0px_#ffffff] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                        LINKEDIN
+                    <div class="project-meta">
+                        <div>
+                            <p class="project-type">Web development</p>
+                            <h3>Timisoara Run</h3>
+                        </div>
+                        <p>A multi-page marathon concept combining a clean web interface with interactive 3D elements.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <a class="project-media" href="https://github.com/wildenza/Weather-98" target="_blank" rel="noreferrer" aria-label="View Weather 98 on GitHub">
+                        <img src="Media/Coding/weather.gif" alt="Weather 98 application interface" loading="lazy">
                     </a>
-                    <a href="https://instagram.com" target="_blank" class="w-full md:w-auto text-center bg-neo-pink text-black border-4 border-white px-8 py-4 font-bold text-xl shadow-[4px_4px_0px_0px_#ffffff] hover:translate-x-1 hover:translate-y-1 hover:shadow-none transition-all">
-                        INSTAGRAM
-                    </a>
-                </div>
+                    <div class="project-meta">
+                        <div>
+                            <p class="project-type">Web application</p>
+                            <h3>Weather 98</h3>
+                        </div>
+                        <p>A compact weather app built with vanilla JavaScript and live forecast data.</p>
+                    </div>
+                </article>
+
+                <article class="project-card">
+                    <button class="project-media gallery-trigger" type="button" data-gallery="prints" data-title="Kalimdor Map" data-image="Media/Prints/Kalimdor_1.jpeg" aria-label="View the Kalimdor Map print larger">
+                        <img src="Media/Prints/Kalimdor_1.jpeg" alt="Framed 3D printed Kalimdor map" loading="lazy">
+                    </button>
+                    <div class="project-meta">
+                        <div>
+                            <p class="project-type">3D printing</p>
+                            <h3>Kalimdor Map</h3>
+                        </div>
+                        <p>A modeled, printed and framed relief map made on a Bambu Lab A1 Mini.</p>
+                    </div>
+                </article>
+
             </div>
 
-            <div class="border-t-2 border-gray-700 pt-8 flex flex-col md:flex-row justify-between items-center text-sm text-gray-400">
-                <p>&copy; 2026 WIELEN PORTOFOLIO. All rights reserved.</p>
-                <p>BUILT WITH CODE & PROCRASTINATION</p>
+            <div class="work-footer" data-reveal>
+                <p>Want to see the wider archive?</p>
+                <a class="text-link" href="#gallery">Explore the 3D gallery</a>
             </div>
-        </div>
+        </section>
+
+        <section class="gallery-section section-shell" id="gallery" aria-labelledby="gallery-title">
+            <div class="gallery-heading" data-reveal>
+                <div>
+                    <p class="section-kicker">Stylized 3D projects</p>
+                    <h2 id="gallery-title">Characters, props and imagined worlds.</h2>
+                </div>
+                <p>Selected stylized work made in Blender, Substance Painter and Marmoset Toolbag. Select any image for a closer look.</p>
+            </div>
+
+            <div class="art-grid" aria-label="Stylized 3D project gallery">
+                <figure class="gallery-item gallery-item-featured">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Stylized Fantasy Environment" data-image="Media/Other/flavius-roiliand-artstation1.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-artstation1.jpg" alt="Stylized fantasy environment with runic stone" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Stylized Fantasy Environment</strong><small>Environment · Blender</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item gallery-item-portrait">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Stylized Rifle" data-image="Media/Other/flavius-roiliand-withlogoess.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-withlogoess.jpg" alt="Stylized rifle render" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Stylized Rifle</strong><small>Prop · Texturing</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="USP-S Windweaver" data-image="Media/Other/flavius-roiliand-untitled5-2.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-untitled5-2.jpg" alt="Stylized USP-S Windweaver" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>USP-S Windweaver</strong><small>Stylized weapon · Lookdev</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Warcraft Environment I" data-image="Media/Other/flavius-roiliand-screenshot000.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-screenshot000.jpg" alt="Warcraft-inspired stylized environment" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Warcraft Environment I</strong><small>Environment study</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item gallery-item-wide">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Warcraft Environment II" data-image="Media/Other/flavius-roiliand-screenshot0001.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-screenshot0001.jpg" alt="Alternate view of a Warcraft-inspired environment" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Warcraft Environment II</strong><small>Alternate composition</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Warcraft Environment III" data-image="Media/Other/flavius-roiliand-screenshot001.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-screenshot001.jpg" alt="Framed view of a Warcraft-inspired environment" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Warcraft Environment III</strong><small>Lighting · Framing</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item gallery-item-portrait">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Stylized Sword" data-image="Media/Other/flavius-roiliand-screenshot002.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-screenshot002.jpg" alt="Colorful stylized sword" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Stylized Sword</strong><small>Prop · Materials</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Stylized Gelato" data-image="Media/Other/flavius-roiliand-screenshot003.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-screenshot003.jpg" alt="Stylized gelato scene" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Stylized Gelato</strong><small>Prop study</small></span>
+                    </button>
+                </figure>
+                <figure class="gallery-item">
+                    <button class="gallery-trigger" type="button" data-gallery="stylized" data-title="Christmas Competition Render" data-image="Media/Other/flavius-roiliand-rende3r-1.jpg">
+                        <span class="gallery-image"><img src="Media/Other/flavius-roiliand-rende3r-1.jpg" alt="Christmas competition 3D render" loading="lazy"></span>
+                        <span class="gallery-caption"><strong>Christmas Competition Render</strong><small>First place · Blender Romania</small></span>
+                    </button>
+                </figure>
+            </div>
+        </section>
+
+        <section class="isometric-showcase" id="isometric" aria-labelledby="isometric-title">
+            <div class="iso-heading section-shell" data-reveal>
+                <p class="section-kicker">Isometric rooms</p>
+                <h2 id="isometric-title">Small cozy spaces, </h2>
+                <p>Interior scenes developed through modeling, kitbashing, lighting and composition.</p>
+            </div>
+            <div class="iso-viewport">
+                <div class="iso-track">
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Teen Bedroom" data-image="Media/Other/flavius-roiliand-roomteen.jpg">
+                            <img src="Media/Other/flavius-roiliand-roomteen.jpg" alt="Isometric teen bedroom" loading="lazy"><span>Teen Bedroom</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="D&D Room" data-image="Media/Other/flavius-roiliand-g1.jpg">
+                            <img src="Media/Other/flavius-roiliand-g1.jpg" alt="Isometric Dungeons and Dragons room" loading="lazy"><span>D&amp;D Room</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Balkan Room" data-image="Media/Other/flavius-roiliand-g2.jpg">
+                            <img src="Media/Other/flavius-roiliand-g2.jpg" alt="Isometric Balkan-inspired room" loading="lazy"><span>Balkan Room</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Lighting Study" data-image="Media/Other/flavius-roiliand-good3.jpg">
+                            <img src="Media/Other/flavius-roiliand-good3.jpg" alt="Isometric room lighting study" loading="lazy"><span>Lighting Study</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Mood Room" data-image="Media/Other/flavius-roiliand-untitled.jpg">
+                            <img src="Media/Other/flavius-roiliand-untitled.jpg" alt="Atmospheric isometric room" loading="lazy"><span>Mood Room</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Portfolio Room" data-image="Media/Other/FINAL1.png">
+                            <img src="Media/Other/FINAL1.png" alt="Final isometric portfolio room" loading="lazy"><span>Portfolio Room</span>
+                        </button>
+                    </article>
+                    <article class="iso-card">
+                        <button class="gallery-trigger" type="button" data-gallery="isometric" data-title="Poema Restaurant" data-image="Media/Other/flavius-roiliand-poema1.jpg">
+                            <img src="Media/Other/flavius-roiliand-poema1.jpg" alt="Isometric Poema restaurant visual" loading="lazy"><span>Poema Restaurant</span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="prints-showcase" id="prints" aria-labelledby="prints-title">
+            <div class="prints-heading section-shell" data-reveal>
+                <p class="section-kicker">3D prints</p>
+                <h2 id="prints-title">From digital model to physical object.</h2>
+                <p>Custom models, relief maps, painted pieces and functional prints produced on a Bambu Lab A1 Mini.</p>
+            </div>
+            <div class="prints-viewport">
+                <div class="prints-track">
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Dust" data-image="Media/Prints/Dust_0.jpeg">
+                            <img src="Media/Prints/Dust_0.jpeg" alt="Custom Dust 3D print" loading="lazy"><span>Dust</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Custom Portrait Print" data-image="Media/Prints/Rb_2.jpeg">
+                            <img src="Media/Prints/Rb_2.jpeg" alt="Custom portrait 3D print" loading="lazy"><span>Custom Portrait Print</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Eastern Kingdoms Map" data-image="Media/Prints/Eastern_4.jpeg">
+                            <img src="Media/Prints/Eastern_3.jpeg" alt="3D printed Eastern Kingdoms relief map" loading="lazy"><span>Eastern Kingdoms Map</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Custom Couple Print" data-image="Media/Prints/Andrew_2.jpeg">
+                            <img src="Media/Prints/Andrew_2.jpeg" alt="Custom painted couple 3D print" loading="lazy"><span>Custom Couple Print</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Kalimdor Map" data-image="Media/Prints/Kalimdor_1.jpeg">
+                            <img src="Media/Prints/Kalimdor_1.jpeg" alt="Framed 3D printed Kalimdor relief map" loading="lazy"><span>Kalimdor Map</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Ghost" data-image="Media/Prints/Ghost_2.jpeg">
+                            <img src="Media/Prints/Ghost_2.jpeg" alt="Custom painted Ghost 3D print" loading="lazy"><span>Ghost</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Tarkov Character" data-image="Media/Prints/Tarkov_1.jpeg">
+                            <img src="Media/Prints/Tarkov_1.jpeg" alt="Custom Tarkov character 3D print" loading="lazy"><span>Tarkov Character</span>
+                        </button>
+                    </article>
+                    <article class="print-card">
+                        <button class="gallery-trigger" type="button" data-gallery="3d-prints" data-title="Event Prints" data-image="Media/Prints/Misc_0.jpeg">
+                            <img src="Media/Prints/Misc_0.jpeg" alt="Collection of miscellaneous event prints" loading="lazy"><span>Event Prints</span>
+                        </button>
+                    </article>
+                </div>
+            </div>
+        </section>
+
+        <section class="experience section-shell" id="experience" aria-labelledby="experience-title">
+            <div class="experience-heading" data-reveal>
+                <p class="section-kicker">Experience</p>
+                <h2 id="experience-title">The path so far.</h2>
+            </div>
+
+            <div class="timeline">
+                <div class="timeline-line" aria-hidden="true"></div>
+
+                <article class="timeline-item">
+                    <p class="timeline-date">Feb 2026 — Present</p>
+                    <div class="timeline-role">
+                        <h3>Newsletter Specialist</h3>
+                        <p class="timeline-company">Netex</p>
+                        <p>I use AI daily to create and refine newsletter campaigns, sending more than 2 million newsletters every month through an efficient, accurate and consistent workflow.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <p class="timeline-date">2022 — Present</p>
+                    <div class="timeline-role">
+                        <h3>Freelance 3D Artist</h3>
+                        <p class="timeline-company">Independent</p>
+                        <p>Creating stylized 3D assets, environments, renders and custom pieces for digital and physical use.</p>
+                    </div>
+                </article>
+
+                <article class="timeline-item">
+                    <p class="timeline-date">Jul 2024 — Aug 2024 · 2 months</p>
+                    <div class="timeline-role">
+                        <h3>Introduction to AWS, Linux & Cloud</h3>
+                        <p class="timeline-company">SoftServe · Summer Practice</p>
+                        <p>I took part in a two-month summer practice programme through UVT, learning the foundations of cloud platforms, AWS and Linux.</p>
+                    </div>
+                </article>
+            </div>
+        </section>
+
+        <section class="tools section-shell" aria-labelledby="tools-title">
+            <div class="tools-copy" data-reveal>
+                <p class="section-kicker">Tech stack & tools</p>
+                <h2 id="tools-title">The tools behind the work.</h2>
+            </div>
+            <div class="tool-groups">
+                <article class="tool-group" data-reveal>
+                    <p class="tool-label">CODING_ENV</p>
+                    <ul class="tool-list">
+                        <li>SQL</li><li>JavaScript</li><li>C++</li><li>Git &amp; GitHub</li>
+                        <li>HTML &amp; CSS</li><li>VS Code</li><li>Python</li>
+                    </ul>
+                </article>
+                <article class="tool-group" data-reveal>
+                    <p class="tool-label">ART_SUITE</p>
+                    <ul class="tool-list">
+                        <li>Blender 3D</li><li>Substance Painter</li><li>Canva</li><li>Photoshop</li>
+                        <li>Spline</li><li>BambuLab / 3D Print</li><li>Marmoset Toolbag</li>
+                    </ul>
+                </article>
+            </div>
+        </section>
+
+        <section class="shop section-shell" id="shop" aria-labelledby="shop-title">
+            <div class="shop-heading" data-reveal>
+                <p class="section-kicker">Shops & platforms</p>
+                <h2 id="shop-title">Assets and more work.</h2>
+            </div>
+            <div class="shop-grid">
+                <a class="shop-card" href="https://wildenza.itch.io/" target="_blank" rel="noreferrer" data-reveal>
+                    <div class="shop-brand"><span class="shop-logo"><img src="Media/Brand/itchdotio.svg" alt="" aria-hidden="true"></span><div><h3>Itch.io</h3><p>Game assets and downloadable projects.</p></div></div>
+                    <span class="shop-action">Visit platform</span>
+                </a>
+                <a class="shop-card" href="https://www.artstation.com/wildenza" target="_blank" rel="noreferrer" data-reveal>
+                    <div class="shop-brand"><span class="shop-logo"><img src="Media/Brand/artstation.svg" alt="" aria-hidden="true"></span><div><h3>ArtStation</h3><p>3D art, environments and portfolio work.</p></div></div>
+                    <span class="shop-action">Visit portfolio</span>
+                </a>
+                <a class="shop-card" href="https://assetstore.unity.com/publishers/103095" target="_blank" rel="noreferrer" data-reveal>
+                    <div class="shop-brand"><span class="shop-logo"><img src="Media/Brand/unity.svg" alt="" aria-hidden="true"></span><div><h3>Unity Asset Store</h3><p>Game assets available for Unity projects.</p></div></div>
+                    <span class="shop-action">Visit publisher page</span>
+                </a>
+            </div>
+        </section>
+
+        <section class="contact section-shell" id="contact" aria-labelledby="contact-title">
+            <div class="contact-inner">
+                <h2 id="contact-title" data-reveal>Contact.</h2>
+                <a class="contact-email" href="mailto:wildenza@protonmail.com" data-reveal>wildenza@protonmail.com</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer section-shell">
+        <p>© <span id="year">2026</span> Flavius Roiliand</p>
+        <a href="#top">Back to top</a>
     </footer>
 
-    <!-- PROJECT MODAL (Hidden by default) --><div id="project-modal" class="fixed inset-0 z-[60] hidden bg-black/80 flex justify-center items-center p-4 opacity-0 transition-opacity duration-300">
-        <div class="bg-white border-4 border-black shadow-neo-deep w-full max-w-3xl max-h-[90vh] overflow-y-auto relative transform scale-95 transition-transform duration-300" id="modal-content">
-            
-            <button onclick="closeModal()" class="absolute top-4 right-4 bg-neo-pink border-2 border-black p-2 font-bold hover:bg-black hover:text-white transition-colors z-10">
-                <i data-lucide="x"></i>
-            </button>
-
-            <!-- Content injected via JS -->
-            <div class="p-0">
-                <img id="modal-img" src="" alt="Project Detail" class="w-full h-64 md:h-80 object-cover border-b-4 border-black">
-                <div class="p-8">
-                    <h2 id="modal-title" class="text-3xl md:text-4xl font-display mb-4">TITLU PROIECT</h2>
-                    <div class="w-20 h-2 bg-neo-green border-2 border-black mb-6"></div>
-                    <p id="modal-desc" class="text-lg mb-8 leading-relaxed">Descriere proiect...</p>
-                    
-                 
-                    <div class="bg-neo-bg p-4 border-2 border-black mb-6">
-                        <h4 class="font-bold mb-2 flex items-center gap-2"><i data-lucide="info" class="w-4 h-4"></i> TECHNICAL 'DEETS'</h4>
-                        <ul class="list-disc list-inside text-sm space-y-1" id="modal-tech-list">
-                            <li>Performance Optimised</li>
-                            <li>Standard Materials/Texture Atlas</li>
-                            
-                        </ul>
-                    </div>
-
-                    <div class="flex flex-wrap gap-4 items-center justify-between">
-                        <div class="flex gap-2">
-                            <button id="modal-prev" class="hidden bg-white border-2 border-black px-3 py-2 font-bold text-sm hover:bg-neo-yellow transition-colors" onclick="prevModalImage()">
-                                â—€ PREV
-                            </button>
-                            <button id="modal-next" class="hidden bg-white border-2 border-black px-3 py-2 font-bold text-sm hover:bg-neo-yellow transition-colors" onclick="nextModalImage()">
-                                NEXT â–¶
-                        </button>
-                        </div>
-                        <div class="flex gap-4">
-                            <a id="modal-link" href="#" target="_blank" class="bg-neo-black text-white border-2 border-black px-6 py-3 font-bold hover:bg-neo-blue hover:text-black transition-colors shadow-neo">
-                                  CODE
-                            </a>
-                        </div>
-                    </div>
+    <div class="lightbox" id="gallery-lightbox" role="dialog" aria-modal="true" aria-labelledby="lightbox-title" aria-hidden="true">
+        <button class="lightbox-backdrop" type="button" aria-label="Close image viewer"></button>
+        <div class="lightbox-panel">
+            <div class="lightbox-topbar">
+                <p id="lightbox-counter">01 / 01</p>
+                <button class="lightbox-close" type="button">Close</button>
+            </div>
+            <div class="lightbox-media"><img id="lightbox-image" src="" alt=""></div>
+            <div class="lightbox-footer">
+                <h2 id="lightbox-title">Project title</h2>
+                <div class="lightbox-controls">
+                    <button class="lightbox-prev" type="button">Previous</button>
+                    <button class="lightbox-next" type="button">Next</button>
                 </div>
             </div>
         </div>
     </div>
 
-    <!-- Main JS (Tailwind config + all custom scripts) -->
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js"></script>
+    <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js"></script>
     <script src="main.js" defer></script>
 </body>
 </html>
